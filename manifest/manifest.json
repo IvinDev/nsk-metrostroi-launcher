@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "repo": "IvinDev/nsk-metrostroi-launcher",
+  "server": {
+    "name": "Novosibirsk Metrostroi",
+    "address": ""
+  },
+  "collection": "2252191851",
+  "patches": [
+    {
+      "name": "2026-12-03-public",
+      "url": "https://raw.githubusercontent.com/IvinDev/nsk-metrostroi-launcher/main/manifest/patches/2026-12-03-public.glp",
+      "sha256": "25ef5d1699bb33fa9ee3f949fad5667cc56d35367f95d4c9d7cfa04c8db55e84",
+      "note": "Garry's Mod public, Steam build 27128702 (2026-12-03)"
+    },
+    {
+      "name": "2026-09-17-public",
+      "url": "https://raw.githubusercontent.com/IvinDev/nsk-metrostroi-launcher/main/manifest/patches/2026-09-17-public.glp",
+      "sha256": "c2a96a0418de5339dda00eca9696ccd2c801a17bb0c18091084e0a9334392551",
+      "note": "Garry's Mod public, Steam build 25375506 (2026-09-17)"
+    }
+  ],
+  "maps": [
+    {
+      "name": "gm_metro_nsk_line_2_v7_line",
+      "title": "Дзержинская линия (v7)"
+    }
+  ],
+  "extras": [],
+  "news": [
+    {
+      "date": "2026-12-05",
+      "tag": "Лаунчер",
+      "title": "Первый выпуск лаунчера",
+      "text": "Лаунчер держит свою копию Garry's Mod с патчем больших карт: Steam-версия игры не меняется. Запуск на сервер в один клик, одиночная игра, проверка аддонов из коллекции, отчёт для разработчиков одной кнопкой."
+    },
+    {
+      "date": "2026-12-05",
+      "tag": "Карта",
+      "title": "Дзержинская линия v7: тоннели и оптимизация",
+      "text": "Пути от Площади Гарина-Михайловского до Золотой Нивы.\nЗакрыт разрыв пути после Берёзовой рощи в сторону Маршала Покрышкина.\nОболочка вдоль тоннелей и areaportal'ы — станции за поворотами больше не рисуются."
+    },
+    {
+      "date": "2026-12-04",
+      "tag": "Патч",
+      "title": "Патч 483k: 1.5.5-public.5",
+      "text": "Порт на обновление Garry's Mod от 3 декабря (сборка 27128702). Исправлены камера и транспорт (CSendTablePrecalc::GetProp — Invalid input) и дрожание вагонов далеко от центра карты."
+    }
+  ]
+}

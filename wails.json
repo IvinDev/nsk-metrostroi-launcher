@@ -1,0 +1,16 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "NSKMetro",
+  "outputfilename": "NSKMetro",
+  "frontend:dir": "frontend",
+  "frontend:install": "",
+  "frontend:build": "",
+  "build:tags": "",
+  "author": {
+    "name": "Novosibirsk Metrostroi launcher contributors"
+  },
+  "info": {
+    "productName": "Novosibirsk Metrostroi",
+    "comments": "Optional: only `wails dev` uses this file; release builds use build.ps1."
+  }
+}

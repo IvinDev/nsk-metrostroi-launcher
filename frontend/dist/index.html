@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novosibirsk Metrostroi</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <div class="tb-brand"><img src="assets/logo.svg" alt=""><span><b>NSK</b> METROSTROI</span></div>
+    <div class="tb-spacer"></div>
+    <div class="tb-pill hidden" id="tbGame"><span class="dot on"></span>Игра запущена</div>
+    <button class="tb-btn" id="btnMin" title="Свернуть"><svg viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    <button class="tb-btn close" id="btnClose" title="Закрыть"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.2"/></svg></button>
+  </header>
+
+  <nav class="rail" id="rail">
+    <button data-page="home" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg>
+      <span>Играть</span></button>
+    <button data-page="line">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8c4 0 4 8 9 8s5-8 9-8"/><circle cx="3" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/><circle cx="21" cy="8" r="1.6" fill="currentColor"/></svg>
+      <span>Линия</span></button>
+    <button data-page="news">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span>Новости</span><i class="badge hidden" id="newsBadge"></i></button>
+    <button data-page="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+      <span>Настройки</span><i class="badge hidden" id="settingsBadge"></i></button>
+    <button data-page="about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg>
+      <span>О проекте</span></button>
+    <div class="rail-foot" id="railVersion"></div>
+  </nav>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section class="page active" id="page-home">
+      <div class="hero" id="hero"><img alt=""><img alt=""></div>
+      <div class="hero-shade"></div>
+      <div class="home">
+        <div class="headline">
+          <div class="eyebrow"><i></i>Garry's Mod · Metrostroi</div>
+          <h1 class="title">Новосибирский<br><span>метрополитен</span></h1>
+          <p class="lede">Дзержинская линия — от Площади Гарина-Михайловского до Золотой Нивы. Пять станций на настоящей глубине, составы 81-717/714.</p>
+          <div class="chips">
+            <span class="chip"><b>5</b> станций</span>
+            <span class="chip"><b>81-717</b> / 714</span>
+            <span class="chip">карта <b>13 км</b></span>
+          </div>
+        </div>
+
+        <div class="strip-wrap">
+          <div class="strip-head"><h3>Профиль линии</h3><span>глубина заложения станций</span></div>
+          <div id="stripHome"></div>
+          <div class="credit" id="credit"></div>
+        </div>
+
+        <aside class="play-card">
+          <div class="seg" id="modeSeg">
+            <button data-mode="server" class="on">Сервер</button>
+            <button data-mode="single">Одиночная игра</button>
+          </div>
+
+          <div class="server" id="serverBox">
+            <div class="srv-top">
+              <span class="dot wait" id="srvDot"></span>
+              <b id="srvName">Сервер</b>
+              <button class="icon-btn" id="srvRefresh" title="Обновить"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg></button>
+            </div>
+            <div class="srv-addr" id="srvAddr">—</div>
+            <div class="srv-stats">
+              <div><div class="srv-players" id="srvPlayers">–<small> / –</small></div><div class="srv-label">игроков</div></div>
+              <div class="srv-map" id="srvMap">—</div>
+            </div>
+          </div>
+
+          <div class="single hidden" id="singleBox">
+            <div>
+              <label class="field-label" for="mapSelect">Карта</label>
+              <select class="select" id="mapSelect"></select>
+            </div>
+            <div class="note" id="singleNote">Локальный сервер с Metrostroi. Нужны аддоны из коллекции сервера.</div>
+          </div>
+
+          <button class="play" id="playBtn"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span id="playText">Играть</span></button>
+
+          <div class="progress hidden" id="progress">
+            <div class="bar" id="progBar"><i></i></div>
+            <div class="ptext"><span id="progText"></span><span id="progNum"></span></div>
+          </div>
+
+          <ul class="checks" id="checks"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ LINE ============ -->
+    <section class="page scroll" id="page-line">
+      <div class="page-bg"></div>
+      <div class="inner">
+        <h2>Дзержинская линия</h2>
+        <p class="sub">Вторая линия Новосибирского метро. На карте — все пять станций с тоннелями между ними, проложенными по реальной трассе; глубины станций взяты по таблице заложения.</p>
+        <div class="profile-card"><div id="stripBig"></div></div>
+        <div class="stations" id="stations"></div>
+      </div>
+    </section>
+
+    <!-- ============ NEWS ============ -->
+    <section class="page scroll" id="page-news">
+      <div class="page-bg"></div>
+      <div class="inner">
+        <h2>Новости</h2>
+        <p class="sub">Обновления карты, патча и лаунчера. Лаунчер скачивает их сам — здесь видно, что поменялось.</p>
+        <div class="news" id="news"></div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="page scroll" id="page-settings">
+      <div class="page-bg"></div>
+      <div class="inner">
+        <h2>Настройки</h2>
+        <p class="sub">Лаунчер держит свою копию игры с патчем. Garry's Mod из Steam он не меняет — в нём можно спокойно играть на любых других серверах.</p>
+        <div class="settings">
+          <div class="group">
+            <header>Игра</header>
+            <div class="row"><div class="lbl"><b>Garry's Mod из Steam</b><small id="setGmod">—</small></div>
+              <div class="ctl"><button class="btn" data-act="pickGmod">Изменить</button></div></div>
+            <div class="row"><div class="lbl"><b>Папка копии игры</b><small id="setInst">—</small></div>
+              <div class="ctl"><button class="btn" data-act="openInstance">Открыть</button><button class="btn" data-act="pickInstance">Изменить</button></div></div>
+          </div>
+
+          <div class="group">
+            <header>Запуск</header>
+            <div class="row"><div class="lbl"><b>Оконный режим</b><small>-windowed -noborder</small></div>
+              <div class="ctl"><label class="switch"><input type="checkbox" data-set="windowed"><span></span></label></div></div>
+            <div class="row"><div class="lbl"><b>Разрешение</b><small>«Как в игре» — не передавать -w/-h</small></div>
+              <div class="ctl"><select class="select" data-set="resolution">
+                <option value="">Как в игре</option><option>1280x720</option><option>1600x900</option><option>1920x1080</option><option>2560x1440</option><option>3840x2160</option>
+              </select></div></div>
+            <div class="row"><div class="lbl"><b>Пропускать заставку</b><small>-novid</small></div>
+              <div class="ctl"><label class="switch"><input type="checkbox" data-set="noVideo"><span></span></label></div></div>
+            <div class="row"><div class="lbl"><b>Игроков в одиночной игре</b><small>больше 1 — локальный сервер, можно позвать друзей по LAN</small></div>
+              <div class="ctl"><select class="select" data-set="singleMaxPlayers"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option></select></div></div>
+            <div class="row"><div class="lbl"><b>Дополнительные параметры</b><small>передаются игре как есть</small></div>
+              <div class="ctl"><input class="input" data-set="extraArgs" placeholder="+fps_max 144"></div></div>
+            <div class="row"><div class="lbl"><b>Закрывать лаунчер при запуске игры</b><small>иначе он сворачивается и ждёт</small></div>
+              <div class="ctl"><label class="switch"><input type="checkbox" data-set="closeOnLaunch"><span></span></label></div></div>
+          </div>
+
+          <div class="group">
+            <header>Сервер</header>
+            <div class="row"><div class="lbl"><b>Не заходить на серверы с VAC</b><small>-insecure. Игра с патчем меняет файлы движка — на серверах с VAC это риск бана. Наш сервер работает с -insecure.</small></div>
+              <div class="ctl"><label class="switch"><input type="checkbox" data-set="insecure"><span></span></label></div></div>
+            <div class="row"><div class="lbl"><b>Адрес сервера</b><small>пусто — сервер из обновлений лаунчера</small></div>
+              <div class="ctl"><input class="input" data-set="serverAddress" placeholder="host:27015"></div></div>
+          </div>
+
+          <div class="group">
+            <header>Обслуживание</header>
+            <div class="row"><div class="lbl"><b>Проверить и починить</b><small>сверить копию со Steam и заново наложить патч</small></div>
+              <div class="ctl"><button class="btn" data-act="repair">Проверить</button></div></div>
+            <div class="row"><div class="lbl"><b>Отчёт для разработчиков</b><small>логи игры и лаунчера одним архивом</small></div>
+              <div class="ctl"><button class="btn" data-act="logs">Собрать</button></div></div>
+            <div class="row"><div class="lbl"><b>Удалить копию игры</b><small id="setInstSize">освободит место на диске; аддоны и сохранения не трогаются</small></div>
+              <div class="ctl"><button class="btn danger" data-act="removeInstance">Удалить</button></div></div>
+          </div>
+
+          <div class="group">
+            <header>Лаунчер</header>
+            <div class="row"><div class="lbl"><b>Версия</b><small id="setVersion">—</small></div>
+              <div class="ctl"><button class="btn" data-act="checkUpdates">Проверить обновления</button><button class="btn primary hidden" id="btnSelfUpdate" data-act="selfUpdate">Обновить</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="page scroll" id="page-about">
+      <div class="page-bg"></div>
+      <div class="inner">
+        <h2>О проекте</h2>
+        <p class="sub">Фанатский проект для Garry's Mod и Metrostroi. Не связан с МУП «Новосибирский метрополитен», Facepunch Studios и Valve.</p>
+        <div class="about">
+          <div class="card">
+            <div class="logo-big"><img src="assets/logo.svg" alt=""><div><b>Novosibirsk Metrostroi</b><span id="aboutVersion"></span></div></div>
+            <p>Лаунчер собирает отдельную копию Garry's Mod, ставит на неё патч больших карт (483k, 13 км) и запускает игру сразу на сервер или в одиночную игру.</p>
+            <p>Файлы игры не распространяются: лаунчер берёт их из вашей купленной копии в Steam и меняет только те байты, которые меняет патч.</p>
+            <div class="section-title">Лицензии</div>
+            <div class="legal">
+              <p>Логотип Новосибирского метрополитена — из Wikimedia Commons (общественное достояние); товарный знак принадлежит его владельцу.</p>
+              <p>Шрифт Golos Text — SIL Open Font License 1.1. Патч и формат GLP — проект gmod483k (MIT).</p>
+              <p>Garry's Mod © Facepunch Studios. Source Engine © Valve. Metrostroi © авторы Metrostroi.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title" style="margin-top:0">Фотографии</div>
+            <ul class="credits" id="credits"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- setup / task dialog -->
+<div class="overlay" id="overlay">
+  <div class="dialog">
+    <div class="dh" id="dlgHead"><img src="assets/logo.svg" alt=""></div>
+    <div class="db" id="dlgBody"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="js/photos.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

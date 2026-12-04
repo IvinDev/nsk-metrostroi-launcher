@@ -1,0 +1,30 @@
+name: release
+
+# Push a tag like v1.0.1 to publish NSKMetro.exe; launchers pick it up from releases/latest.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart("v")
+          ./build.ps1 -Version $v
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/bin/NSKMetro.exe
+            build/bin/NSKMetro.exe.sha256
+          generate_release_notes: true

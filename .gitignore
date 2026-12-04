@@ -1,0 +1,17 @@
+# build output
+/build/bin/
+*.syso
+*.exe
+*.exe~
+
+# never commit game files: the launcher copies them from the player's own install
+*.dll
+*.vpk
+*.bsp
+*.mdmp
+
+# local tools output
+/edge-profile/
+*.log
+.DS_Store
+__pycache__/
