@@ -8,6 +8,12 @@
   "collection": "2252191851",
   "patches": [
     {
+      "name": "2026-12-03-public6",
+      "url": "https://raw.githubusercontent.com/IvinDev/nsk-metrostroi-launcher/main/manifest/patches/2026-12-03-public6.glp",
+      "sha256": "01ab0a5f1277c70637d5744241fbb37306bc6fa54c32b00b5edbe3ef1755e1ee",
+      "note": "Garry's Mod public, Steam build 27128702 (2026-12-03), 483k 1.5.5-public.6"
+    },
+    {
       "name": "2026-12-03-public",
       "url": "https://raw.githubusercontent.com/IvinDev/nsk-metrostroi-launcher/main/manifest/patches/2026-12-03-public.glp",
       "sha256": "25ef5d1699bb33fa9ee3f949fad5667cc56d35367f95d4c9d7cfa04c8db55e84",
@@ -28,6 +34,12 @@
   ],
   "extras": [],
   "news": [
+    {
+      "date": "2026-12-05",
+      "tag": "Патч",
+      "title": "Патч 483k: 1.5.5-public.6",
+      "text": "Исправлено мерцание (z-fighting) далеко от центра карты: пол, стены и оверлеи теперь рисуются так же точно, как модели, и модели у самых брашей больше не мерцают издалека. Свет фар на брашах рисуется вместе с ними без мерцания. Лаунчер обновит копию игры сам."
+    },
     {
       "date": "2026-12-05",
       "tag": "Лаунчер",
